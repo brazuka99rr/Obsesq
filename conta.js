@@ -1,5 +1,5 @@
 // Login, conta e banco de dados (Firebase). O app em si está no index.html.
-import { config } from './firebase-config.js';
+import { config } from './firebase-config.js?v=3';
 const V = 'https://www.gstatic.com/firebasejs/11.6.1/';
 const $ = i => document.getElementById(i);
 const ERROS = {
