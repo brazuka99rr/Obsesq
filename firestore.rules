@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cada pessoa só lê e altera o que é dela. Todo o resto fica bloqueado.
+    match /usuarios/{uid}/itens/{id} {
+      function dono() { return request.auth != null && request.auth.uid == uid; }
+      function valido() {
+        let d = request.resource.data;
+        return d.k in ['perfil', 'goal', 'dep', 'task'] && d.at is number && d.size() <= 8
+          && (!('name' in d) || (d.name is string && d.name.size() <= 80));
+      }
+      allow read, delete: if dono();
+      allow create, update: if dono() && valido();
+    }
+  }
+}

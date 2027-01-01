@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Obsesq Metas</title>
+<meta name="description" content="Obsesq Metas: junte dinheiro para a sua meta e cumpra suas tarefas de todo dia.">
+<meta name="theme-color" content="#0d0d0e"><link rel="manifest" href="manifest.json"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-apple.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..800&display=swap">
+<style>
+:root{--bg:#0d0d0e;--s1:#1a1a1c;--s2:#2b2b2f;--line:#3a3a3e;--mut:#acacb2;--ink:#f5f5f6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Red Hat Display",system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.08;font-weight:700;overflow-wrap:anywhere}h2{font-size:32px}h3{font-size:18px;font-weight:700}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:999px;padding:8px 18px;font-weight:600;background:var(--s2)}
+button:disabled{opacity:.5}:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.w{max-width:760px;margin:auto;padding-inline:20px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+button.go{background:var(--ink);color:#0d0d0e}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><link rel="preload" as="image" href="logo.png"></head><body>
+<style>
+#splash{position:fixed;inset:0;z-index:9;background:#0d0d0e;display:grid;place-content:center;justify-items:center;gap:22px;animation:sai .6s ease-in 2.5s forwards}
+#splash img{width:min(78vw,440px);height:auto;opacity:0}#splash b{font-size:30px;font-weight:700;opacity:0;animation:nome .7s ease-out 1.1s forwards}@keyframes nome{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}#splash.ok img{animation:traca 1.3s cubic-bezier(.5,0,.2,1) .15s forwards}
+@keyframes traca{from{opacity:0;clip-path:inset(0 100% 0 0);transform:scale(.94)}25%{opacity:1}to{opacity:1;clip-path:inset(0);transform:none}}
+@keyframes sai{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#splash{display:none}}
+</style>
+<div id="splash" onclick="this.remove()"><img src="logo.png" alt="Logo do app" onload="this.parentNode.classList.add('ok')"><b>Obsesq Metas</b></div>
+<style>
+#hero{background:var(--s1);padding-top:20px}#oi{background:none;padding:0;margin-bottom:10px;font-size:20px;text-align:start;overflow-wrap:anywhere}#tabs{margin-bottom:22px}.tab[aria-pressed=true]{background:var(--ink);color:#0d0d0e}
+#gname{font-size:clamp(32px,8vw,46px)}#sum{font-size:18px;margin-top:6px;color:var(--mut)}#pct{font-size:clamp(44px,13vw,68px);font-weight:800;line-height:1}
+#hero{overflow:hidden}#road{display:block;width:100%;max-width:760px;margin-inline:auto;overflow:visible;height:clamp(180px,44vw,290px);margin-top:14px}
+#acts{padding-block:8px}#quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#quick button{padding-inline:4px}#quick .go{grid-column:1/-1;min-height:52px}
+#msg{margin-top:12px;background:var(--s1);border:1px solid #85858b;border-radius:18px;padding:16px;font-size:18px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}#msg.wait{color:var(--mut)}#plan{margin:18px 0 6px}#acts summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--mut)}
+#hist{list-style:none;margin:0 0 12px;padding:0}#hist li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:8px 0}
+</style>
+<main>
+<section id="v-metas"><div id="hero"><div class="w">
+<button id="oi" hidden></button>
+<div id="tabs" class="row"></div>
+<div class="row sp"><div style="flex:1 1 180px"><h1 id="gname">Qual é a sua meta?</h1><p id="sum">Carregando seus dados…</p></div><div id="pct"></div></div>
+<div id="start" style="margin-top:16px" hidden><button class="go" id="new0">Escolher minha meta</button></div>
+</div>
+<svg id="road" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Silhueta de uma pessoa subindo a montanha até a bandeira da meta">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1a1c"/><stop offset="1" stop-color="#b4b4ba"/></linearGradient></defs>
+<rect x="-900" y="39" width="2200" height="151" fill="url(#sky)"/>
+<circle cx="112" cy="72" r="21" fill="#e4e4e8"/>
+<path d="M-900 150L-420 90L-200 140L-60 96L20 132L74 104L130 138L200 92L290 130L372 78L440 118L560 84L760 140L1300 100V200H-900Z" fill="#85858b"/>
+<path d="M-900 170L-300 128L-110 160L-30 134L50 158L160 120L250 150L390 112L480 142L640 116L1300 160V200H-900Z" fill="#66666c"/>
+<path d="M-900 200L-120 184L30 168L62 160L88 146L122 134L148 116L180 110L208 92L240 86L268 70L302 62L324 62L342 80L362 86L384 108L420 122L470 156L620 176L1300 200Z" fill="#0d0d0e"/>
+<path d="M302 62L324 62L342 80L330 78L322 90L312 76L300 84L290 73Z" fill="#3a3a3e"/>
+<path id="done" d="M30 168L62 160L88 146L122 134L148 116L180 110L208 92L240 86L268 70L302 62" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+<g transform="translate(317 62)"><path d="M0 1V-23" stroke="#0d0d0e" stroke-width="2.5"/><path d="M1-23L20-17L1-11Z" fill="#fff"/></g>
+<g id="car" fill="none" stroke="#0d0d0e" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="-30" r="4" fill="#0d0d0e" stroke="none"/><path d="M0-15L3-23" stroke-width="7"/><path d="M-6-17L-4-24" stroke-width="6"/><path d="M0-14L7-10L7-3L10-3M0-14L-3-7L-9-1L-6 0" stroke-width="4"/><path d="M4-23L9-18L14-20" stroke-width="3"/><path d="M14-23L17-3" stroke-width="1.8"/></g>
+</svg></div>
+<div id="acts" hidden><div class="w">
+<div id="quick"><button data-add="50">+ R$ 50</button><button data-add="100">+ R$ 100</button><button data-add="500">+ R$ 500</button><button class="go" id="other">Registrar outro valor</button></div>
+<div id="msg" role="status" hidden><span id="mtx"></span></div>
+<p id="plan"></p>
+<details><summary>Histórico</summary><ul id="hist"></ul></details>
+<div class="row"><button id="editg">Editar meta</button><button id="resetg">Reiniciar meta</button></div>
+</div></div></section>
+<style>
+#v-tarefas,#v-progresso{padding-top:28px}#prog{color:var(--mut)}
+#list{list-style:none;padding:0;margin:18px 0}#list li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;margin-bottom:8px;border-radius:18px;background:var(--s1)}
+.ck{width:48px;height:48px;padding:0;background:none;border:2px solid #85858b;display:grid;place-items:center}.ck svg{width:24px;opacity:0}.ck[aria-checked=true]{background:var(--ink);border-color:var(--ink);color:#0d0d0e}.ck[aria-checked=true] svg{opacity:1}
+.nm{font-weight:700;font-size:18px;overflow-wrap:anywhere}.st{color:var(--mut);font-size:14px}.wk{display:flex;gap:4px;margin-top:7px}.wk i{width:18px;height:6px;border-radius:4px;background:var(--line)}.wk i.on{background:var(--ink)}
+#list li>button:last-child{padding-inline:12px;background:none;color:var(--mut)}
+#addt{display:flex;gap:8px}input{width:100%;min-height:48px;border:1px solid #85858b;border-radius:14px;background:var(--bg);padding:8px 14px}input::placeholder{color:var(--mut);opacity:1}#addt input{flex:1}
+</style>
+<section id="v-tarefas" class="w" hidden><div class="row sp"><h2>Hoje</h2><span id="prog"></span></div>
+<ul id="list"></ul>
+<form id="addt"><input id="tnew" maxlength="80" placeholder="Nova tarefa diária" aria-label="Nova tarefa diária" autocomplete="off"><button class="go">Adicionar</button></form>
+<div id="sug" style="margin-top:22px" hidden><p style="margin-bottom:8px;color:var(--mut)">Ou toque para escolher:</p><div class="row" id="ti"></div></div></section>
+<style>
+#nums{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;margin:22px 0 32px}#nums div:first-child{grid-column:1/-1}#nums b{display:block;font-size:34px;line-height:1.1;font-weight:800}#nums div:first-child b{font-size:clamp(40px,12vw,60px)}#nums span{color:var(--mut)}
+.bars{display:flex;gap:8px;align-items:flex-end;height:150px;margin:14px 0 34px}.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:13px;color:var(--mut)}.bars i{background:#77777e;border-radius:6px 6px 0 0;min-height:3px}.bars div:last-child i{background:var(--ink)}.bars div:last-child{color:var(--ink)}
+.gl{margin:14px 0}.gl i{display:block;height:10px;border-radius:9px;background:var(--s2);overflow:hidden;margin-top:6px}.gl i u{display:block;height:100%;background:var(--ink)}
+</style>
+<style>
+#v-calendario{padding-top:28px}#cres{color:var(--mut);margin:6px 0 20px}#cmes{text-align:center;flex:1}#cmes::first-letter{text-transform:uppercase}.cn{width:48px;height:48px;padding:0;font-size:22px}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px;text-align:center}.cg>span{font-size:13px;color:var(--mut)}
+.cg button{position:relative;height:clamp(46px,12vw,72px);padding:0;border-radius:12px;background:var(--s1);font-size:15px}.cg button.hj{box-shadow:inset 0 0 0 2px #85858b}.cg button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff}.cg button:disabled{opacity:.45}
+.cg .x{background:var(--s2);color:#d6d6da}.cg .x em{position:absolute;inset:3px 0 auto;font-style:normal;font-size:13px;line-height:1.2}.cg .x svg{position:absolute;inset:auto 0 10%;margin:auto;height:46%;stroke:#fff;stroke-width:4;stroke-linecap:round}
+#cdia{margin-top:22px;background:var(--s1);border-radius:18px;padding:16px}#cdia p{display:flex;justify-content:space-between;gap:12px;margin-top:8px}#cdia span{overflow-wrap:anywhere}#cdia b{white-space:nowrap}
+</style>
+<section id="v-calendario" class="w" hidden><h2>Calendário</h2><p id="cres"></p>
+<div class="row"><button class="cn" id="mant" data-mes="1" aria-label="Mês anterior">‹</button><h3 id="cmes"></h3><button class="cn" id="mprox" data-mes="-1" aria-label="Próximo mês">›</button></div>
+<div class="cg" id="cgrid"></div><div id="cdia"></div></section>
+<section id="v-progresso" class="w" hidden><h2>Progresso</h2><div id="nums"></div>
+<h3>Tarefas feitas nos últimos 7 dias</h3><div class="bars" id="b7"></div>
+<h3>Guardado por mês (R$)</h3><div class="bars" id="bm"></div>
+<h3>Suas metas</h3><div id="gls"></div></section>
+</main>
+<style>
+nav{position:fixed;inset:auto 0 0;background:#1a1a1cf7;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px max(8px,env(safe-area-inset-bottom,0px));z-index:2}
+nav button{flex:1;min-width:0;max-width:200px;min-height:56px;background:none;color:var(--mut);display:grid;justify-items:center;gap:2px;font-size:14px;padding:4px;border-radius:14px}nav button[aria-current]{color:#fff;background:var(--s2)}nav svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+dialog{border:1px solid var(--line);border-radius:24px;background:var(--s1);color:var(--ink);width:min(440px,calc(100vw - 32px));padding:22px}dialog::backdrop{background:#000c}dialog h2{font-size:26px;margin-bottom:14px}dialog label{display:block;font-weight:600;margin-bottom:12px}dialog input{margin-top:4px}.err{min-height:24px;font-weight:700}
+#toast{position:fixed;inset:auto 16px 92px;max-width:440px;margin:auto;background:var(--ink);color:#0d0d0e;border-radius:18px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:5;font-weight:600}#undo{background:#0d0d0e;color:#fff}
+</style>
+<nav aria-label="Seções"><button id="n-metas" data-v="metas"><svg viewBox="0 0 24 24"><path d="M5 21V4h13l-3 4 3 4H5"/></svg>Metas</button><button id="n-tarefas" data-v="tarefas"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Tarefas</button><button id="n-calendario" data-v="calendario"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M10 13l4 4M14 13l-4 4"/></svg>Calendário</button><button id="n-progresso" data-v="progresso"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>Progresso</button></nav>
+<dialog id="dg"><form><h2 id="dgt">Nova meta</h2><div id="ideas"><p style="margin-bottom:8px">Escolha uma ou escreva a sua:</p><div class="row" id="gi" style="margin-bottom:14px"></div></div><label>O que você quer?<input id="gn" maxlength="60" placeholder="Escreva qualquer coisa" required></label><label>Quanto custa (R$)?<input id="gv" inputmode="decimal" placeholder="Digite o valor" required></label><label>Até quando? (opcional)<input id="gd" type="date"></label><p class="err" role="alert"></p><div class="row"><button class="go">Salvar</button><button type="button" data-x>Cancelar</button><button type="button" id="delg">Excluir meta</button></div></form></dialog>
+<dialog id="dv"><form><h2>Registrar valor</h2><label>Valor (R$)<input id="vv" inputmode="decimal" placeholder="250" required></label><p class="err" role="alert"></p><div class="row"><button class="go">Guardar</button><button type="button" id="take">Retirar</button><button type="button" data-x>Cancelar</button></div></form></dialog>
+<dialog id="dn"><form><h2>Sua conta</h2><p id="email" style="color:var(--mut);margin-bottom:14px;overflow-wrap:anywhere"></p><label>Como você quer ser chamado?<input id="nn" maxlength="40" autocomplete="given-name"></label><p class="err" role="alert"></p><div class="row"><button class="go">Salvar</button><button type="button" data-x>Fechar</button></div><div class="row" style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px"><button type="button" id="sair">Sair</button><button type="button" id="apagar">Excluir conta</button></div><p style="margin-top:12px"><a href="privacidade.html">Política de privacidade</a></p></form></dialog>
+<dialog id="dx"><form><h2>Excluir sua conta?</h2><p style="margin-bottom:14px">Suas metas, valores, tarefas e seu login são apagados para sempre. Não dá para desfazer.</p><label id="xl">Digite sua senha para confirmar<input id="xs" type="password" autocomplete="current-password"></label><p class="err" role="alert"></p><div class="row"><button class="go">Excluir tudo</button><button type="button" id="xc">Cancelar</button></div></form></dialog>
+<style>
+a{color:inherit}#login{position:fixed;inset:0;z-index:6;background:var(--bg);overflow-y:auto}#login .w{max-width:440px;min-height:100%;padding-block:32px;display:flex;flex-direction:column;justify-content:center}
+#login img{width:190px;height:auto;margin:0 auto 24px}#login h1{font-size:32px;text-align:center;margin-bottom:22px}#login label{display:block;font-weight:600;margin-bottom:14px}#login label input{margin-top:6px}#login form>button,#google,#demo{width:100%;min-height:52px}
+#google{background:var(--s2);display:flex;align-items:center;justify-content:center;gap:10px}#ou{text-align:center;color:var(--mut);margin:16px 0}#login .lk{background:none;text-decoration:underline;text-underline-offset:4px}#lks{display:grid;justify-items:center;margin-top:12px}#termo{font-size:14px;color:var(--mut);text-align:center;margin-top:14px}#login .err{min-height:24px;margin-bottom:8px}
+</style>
+<div id="login" hidden><div class="w"><img src="logo.png" alt=""><h1 id="lt">Entrar no Obsesq</h1>
+<div id="lg"><button type="button" id="google"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 12h-8M20 12a8 8 0 1 1-2.6-5.9"/></svg><span>Continuar com Google</span></button><p id="ou">ou</p></div>
+<form id="lf" novalidate><label>E-mail<input id="le" type="email" autocomplete="email" autocapitalize="none"></label><label id="lsl">Senha<input id="ls" type="password" autocomplete="current-password"></label><p class="err" id="lr" role="alert"></p><button class="go" id="lb">Entrar</button></form>
+<div id="lks"><button class="lk" id="troca">Criar uma conta</button><button class="lk" id="esqueci">Esqueci minha senha</button></div>
+<button id="demo" style="margin-top:12px" hidden>Testar sem conta neste aparelho</button>
+<p id="termo">Ao continuar, você concorda com a <a href="privacidade.html">política de privacidade</a>.</p></div></div>
+<style>
+#ob{position:fixed;inset:0;z-index:4;background:var(--bg);overflow-y:auto}#ob .w{max-width:480px;min-height:100%;display:flex;flex-direction:column;padding-block:28px}
+#ob img{width:150px;height:auto;margin-bottom:28px}#ob form{flex:1;display:flex;flex-direction:column}#ob h2{margin-bottom:10px}#ob p{color:var(--mut);margin-bottom:18px}#ob label{display:block;font-weight:600;margin:0 0 14px}#ob label input{margin-top:6px}#ob .err{color:#fff;margin:8px 0}
+#ob .ft{margin-top:auto;padding-top:20px;display:grid;gap:8px}#ob .ft .go{min-height:54px}#ob .ft button:not(.go){background:none;color:var(--mut)}#ob button[aria-pressed=true]{background:var(--ink);color:#0d0d0e}
+#obar{display:flex;gap:6px;margin-bottom:28px}#obar i{flex:1;height:4px;border-radius:4px;background:var(--s2)}#obar i.on{background:var(--ink)}
+</style>
+<div id="ob" role="dialog" aria-label="Cadastro" hidden><div class="w"><img src="logo.png" alt="Obsesq Metas"><div id="obar"></div>
+<form id="o1"><h2>Como você quer ser chamado?</h2><p>Seu nome fica salvo na sua conta.</p><label>Nome<input id="on" maxlength="40" autocomplete="given-name"></label><p class="err" role="alert"></p><div class="ft"><button class="go">Continuar</button></div></form>
+<form id="o2" hidden><h2>Qual é a sua primeira meta?</h2><p>Escolha uma ou escreva a sua.</p><div class="row" id="ogi" style="margin-bottom:18px"></div><label>Meta<input id="og" maxlength="60" placeholder="Escreva qualquer coisa"></label><label>Quanto custa (R$)?<input id="ov" inputmode="decimal" placeholder="Digite o valor"></label><p class="err" role="alert"></p><div class="ft"><button class="go">Continuar</button><button type="button" data-o="pula">Pular por enquanto</button><button type="button" data-o="volta">Voltar</button></div></form>
+<form id="o3" hidden><h2>O que você quer fazer todo dia?</h2><p>Toque em quantas quiser. Dá para mudar depois.</p><div class="row" id="oti" style="margin-bottom:18px"></div><label>Outra tarefa<input id="ot" maxlength="80" placeholder="Escreva a sua"></label><p class="err" role="alert"></p><div class="ft"><button class="go">Começar</button><button type="button" data-o="volta">Voltar</button></div></form>
+</div></div>
+<dialog id="dr"><form><h2>Reiniciar meta?</h2><p id="drt"></p><p class="err" role="alert"></p><div class="row"><button class="go">Reiniciar</button><button type="button" data-x>Cancelar</button></div></form></dialog>
+<dialog id="dt"><form><h2>Editar tarefa</h2><label>Nome<input id="tn" maxlength="80" required></label><p class="err" role="alert"></p><div class="row"><button class="go">Salvar</button><button type="button" id="delt">Excluir</button><button type="button" data-x>Cancelar</button></div></form></dialog>
+<div id="toast" role="status" hidden><span id="tm"></span><button id="undo">Desfazer</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const back=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return key(d)};
+const num=s=>{s=s.replace(/[R$\s]/g,'');s=s.includes(',')||!/^\d+\.\d{1,2}$/.test(s)?s.replace(/\./g,'').replace(',','.'):s;return /^\d+(\.\d+)?$/.test(s)?Math.round(s*100)/100:NaN};
+const GI=['Carro','Moto','Casa','Viagem','Celular','Computador','Curso','Reserva de emergência'],TI=['Abdominal','Lavar louça','Arrumar a cama','Beber água','Ler','Estudar','Caminhar','Treinar','Varrer a casa','Dormir cedo'];
+$('gi').innerHTML=GI.map(x=>`<button type="button" data-n="${x}">${x}</button>`).join('');
+$('ogi').innerHTML=GI.map(x=>`<button type="button" data-og="${x}" aria-pressed="false">${x}</button>`).join('');$('oti').innerHTML=TI.map(x=>`<button type="button" data-ot="${x}" aria-pressed="false">${x}</button>`).join('');
+let os=0,ol=null,logado=false;
+let docs={},db=null,base='',ready=false,cur=null,edit=null,undoFn=null,tt,note='';
+let view='metas';let mb=0,cd=null;const VS=['metas','tarefas','calendario','progresso'];
+try{cur=localStorage.getItem('meta');const v=localStorage.getItem('aba');if(VS.includes(v))view=v}catch{}
+const of=k=>Object.entries(docs).filter(([,d])=>d.k===k).map(([id,d])=>({id,...d})).sort((a,b)=>a.at-b.at);
+function toast(m,u){$('tm').textContent=m;undoFn=u;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
+function put(id,d){
+  if(!ready)return;
+  const old=docs[id];if(d)docs[id]=d;else delete docs[id];draw();
+  if(!db)return;
+  (d?db.doc(base+'/'+id).set(d):db.doc(base+'/'+id).delete()).catch(()=>{
+    if(docs[id]===d||(!d&&!docs[id])){if(old)docs[id]=old;else delete docs[id];draw()}
+    toast('Não consegui salvar. Confira a conexão e tente de novo.')});
+}
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function pick(id){cur=id;try{localStorage.setItem('meta',id)}catch{}}
+const PRONTAS=["Todo mundo quer ter sucesso, mas pouca gente dá o primeiro passo. Você deu. Parabéns!", "Sonhar é fácil, difícil é fazer a sua parte. Hoje você fez. Parabéns!", "Quem espera a hora perfeita não sai do lugar. Você começou. Parabéns!", "Disciplina é fazer mesmo sem vontade. Parabéns por hoje!", "Muita gente desiste antes de ver o resultado. Você continua aqui. Parabéns!", "O futuro se constrói nas escolhas pequenas. A de hoje foi boa. Parabéns!", "Falar todo mundo fala. Fazer é para poucos. Parabéns!", "Não precisa ser perfeito, precisa ser feito. E você fez. Parabéns!", "Um dia de cada vez também leva longe. Parabéns!", "Você não precisa ser rápido, só não pode parar. Parabéns!", "Quem começa pequeno também chega. Parabéns por não esperar!", "A desculpa estava pronta e você escolheu agir. Parabéns!", "Ninguém vê o esforço de hoje, mas ele aparece amanhã. Parabéns!", "Sua única disputa é com quem você era ontem. Hoje você ganhou. Parabéns!", "Motivação passa, hábito fica. Parabéns por manter o seu!", "Recomeçar também é coragem. Parabéns por tentar de novo!", "Deixar para depois é o jeito mais fácil de nunca fazer. Você fez agora. Parabéns!", "Acreditar em você já é metade do trabalho. A outra metade você fez hoje. Parabéns!", "Grandes resultados nascem de dias comuns como este. Parabéns!", "Quem tem paciência colhe o que outros desistiram de plantar. Parabéns!", "Você prometeu para si mesmo e cumpriu. Parabéns!", "O caminho dos outros é dos outros. Siga o seu. Parabéns!", "Hoje podia ser só mais um dia, e você fez valer. Parabéns!", "Querer muda pouco. Agir muda tudo. Parabéns!"];
+const FIM=['Você começou, continuou e terminou. Poucos fazem isso. Parabéns, você conseguiu!','Um dia isso foi só uma vontade. Hoje é realidade. Parabéns pela conquista!'];
+let ditas=[];
+function hush(){$('msg').hidden=true}
+function cheer(){const g=docs[cur];if(!g)return;const l=saved(cur)>=g.target?FIM:PRONTAS.filter(x=>!ditas.includes(x)),t=l[Math.floor(Math.random()*l.length)];ditas=[...ditas,t].slice(-10);$('mtx').textContent=t;$('msg').hidden=false}
+function deposit(v){const id=nid();put(id,{k:'dep',goal:cur,v,at:Date.now()});toast((v>0?'Guardado: ':'Retirado: ')+brl(Math.abs(v)),()=>{hush();put(id,null)});v>0?cheer(v):hush()}
+function addTask(name){put(nid(),{k:'task',name,done:{},at:Date.now()})}
+function addGoal(name,target,date){const id=nid();hush();pick(id);put(id,{k:'goal',name,target,date,at:Date.now()})}
+const saved=g=>Math.round(of('dep').filter(d=>d.goal===g).reduce((a,d)=>a+d.v,0)*100)/100;
+const pc=p=>{if(p>=1)return'100%';if(p<=0)return'0%';const d=p<.1?100:10,n=Math.floor(p*100*d+1e-6)/d;return n?n.toLocaleString('pt-BR',{maximumFractionDigits:2})+'%':'<0,01%'};
+let at=0,goalAt=null,aim=0,raf=0;
+function climb(p,g){
+  const w=$('done'),L=w.getTotalLength();
+  const set=(q,hop)=>{at=q;$('pct').textContent=g?pc(q):'';const a=w.getPointAtLength(L*q);w.style.strokeDasharray=`${L*q} ${L}`;w.style.opacity=q?1:0;$('car').style.transform=`translate(${a.x}px,${a.y-hop}px) rotate(${hop*2}deg)`};
+  if(raf&&g===goalAt&&p===aim)return;
+  cancelAnimationFrame(raf);raf=0;const same=g===goalAt;goalAt=g;aim=p;
+  if(!same||p===at||matchMedia('(prefers-reduced-motion:reduce)').matches)return set(p,0);
+  const from=at,ms=900+2600*Math.abs(p-from),steps=Math.max(2,Math.round(ms/330));let t0;
+  const go=t=>{t0??=t;const x=Math.min(1,(t-t0)/ms),e=x*x*(3-2*x);set(x<1?from+(p-from)*e:p,x<1?Math.abs(Math.sin(x*Math.PI*steps))*2.2:0);raf=x<1?requestAnimationFrame(go):0};
+  raf=requestAnimationFrame(go);
+}
+function cal(){
+  const n=new Date(),m=new Date(n.getFullYear(),n.getMonth()-mb,1),last=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),td=back(0),by={};
+  for(const d of of('dep'))(by[key(new Date(d.at))]??=[]).push(d);
+  const hit=k=>by[k]?.some(d=>d.v>0),ym=key(m).slice(0,8),sel=cd||td;let c=0;
+  $('cmes').textContent=m.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});$('mprox').disabled=mb===0;
+  let h=['dom','seg','ter','qua','qui','sex','sáb'].map(x=>`<span>${x}</span>`).join('');
+  for(let i=1;i<=last;i++){const k=ym+String(i).padStart(2,'0'),x=hit(k);if(x)c++;
+    h+=`<button id="d-${k}" data-dia="${k}" class="${x?'x':''} ${k===td?'hj':''}" aria-pressed="${k===sel}" aria-label="${i}${x?', guardou dinheiro':''}" ${k>td?'disabled':''} ${i===1?`style="grid-column-start:${m.getDay()+1}"`:''}>${x?`<em>${i}</em>`:i}${x?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg>':''}</button>`}
+  $('cgrid').innerHTML=h;
+  $('cres').textContent=c?`Você guardou dinheiro em ${c} ${c===1?'dia':'dias'} neste mês.`:'Nenhum X neste mês ainda. Guarde um valor e o dia é marcado.';if(mb&&c)$('cres').textContent=`Você guardou dinheiro em ${c} ${c===1?'dia':'dias'} desse mês.`;if(mb&&!c)$('cres').textContent='Nenhum X nesse mês.';
+  $('cdia').innerHTML=`<h3>${new Date(sel+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}</h3>`+((by[sel]||[]).map(d=>`<p><span>${esc(docs[d.goal]?.name||'Meta')}</span><b>${d.v<0?'Retirou':'Guardou'} ${brl(Math.abs(d.v))}</b></p>`).join('')||'<p>Nada guardado nesse dia.</p>');
+}
+function stats(){
+  const ts=of('task'),ds=of('dep'),gs=of('goal'),now=new Date();let best=0;
+  for(const t of ts){let s=0;for(let i=800;i>=0;i--){s=t.done[back(i)]?s+1:0;best=Math.max(best,s)}}
+  const wk=[6,5,4,3,2,1,0].map(i=>{const k=back(i);return{l:i?new Date(k+'T12:00').toLocaleDateString('pt-BR',{weekday:'short'}).slice(0,3):'hoje',n:ts.filter(t=>t.done[k]).length,of:ts.filter(t=>t.done[k]||key(new Date(t.at))<=k).length}});
+  const dn=wk.reduce((a,x)=>a+x.n,0),all=wk.reduce((a,x)=>a+x.of,0),tot=ds.reduce((a,d)=>a+d.v,0);
+  $('nums').innerHTML=[[brl(Math.round(tot*100)/100),'guardados no total'],[all?Math.round(dn/all*100)+'%':'0%','das tarefas em 7 dias'],[best+(best===1?' dia':' dias'),'melhor sequência']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+  const bars=(id,a,f)=>{const m=Math.max(1,...a.map(x=>x.n));$(id).innerHTML=a.map(x=>`<div>${f(x.n)}<i style="height:${Math.max(0,x.n)/m*70}%"></i>${x.l}</div>`).join('')};
+  bars('b7',wk,n=>n);
+  bars('bm',[5,4,3,2,1,0].map(i=>{const d=new Date(now.getFullYear(),now.getMonth()-i,1);return{l:d.toLocaleDateString('pt-BR',{month:'short'}).replace('.',''),n:ds.filter(x=>{const y=new Date(x.at);return y.getMonth()===d.getMonth()&&y.getFullYear()===d.getFullYear()}).reduce((a,x)=>a+x.v,0)}}),n=>n.toLocaleString('pt-BR',{notation:'compact',maximumFractionDigits:1}));
+  $('gls').innerHTML=gs.map(g=>{const p=Math.max(0,Math.min(1,saved(g.id)/g.target));return`<div class="gl"><div class="row sp"><span>${esc(g.name)}</span><b>${pc(p).replace('<','&lt;')}</b></div><i><u style="width:${p*100}%;min-width:${p?6:0}px"></u></i></div>`}).join('')||'<p style="margin-top:8px;color:var(--mut)">Suas metas aparecem aqui depois que você criar a primeira.</p>';
+}
+function step(n){os=n;const k=ol[n];for(const i of[1,2,3])$('o'+i).hidden=i!==k;$('obar').innerHTML=ol.map((_,i)=>`<i class="${i<=n?'on':''}"></i>`).join('');$('obar').hidden=ol.length<2;$('o1').querySelector('.go').textContent=ol.length>1?'Continuar':'Salvar';$('ob').querySelectorAll('[data-o=volta]').forEach(b=>b.hidden=n===0);$('ob').querySelectorAll('.err').forEach(e=>e.textContent='');$('ob').scrollTop=0}
+function cadastro(){
+  const need=ready&&!docs.perfil;if(need&&!ol){ol=[1];if(!of('goal').length)ol.push(2);if(!of('task').length)ol.push(3);step(0)}
+  $('ob').hidden=!need;document.querySelector('main').inert=document.querySelector('nav').inert=need||!logado;
+  const n=docs.perfil?.name;$('oi').hidden=!n;$('oi').textContent=n?`Oi, ${n}!`:'';if(n)$('oi').setAttribute('aria-label',`Oi, ${n}! Toque para mudar seu nome`);
+}
+function next(){
+  if(os<ol.length-1)return step(os+1);
+  const gn=$('og').value.trim(),gv=num($('ov').value);
+  if(ol.includes(2)&&gn&&gv>0&&!of('goal').length)addGoal(gn,gv,'');
+  if(ol.includes(3)&&!of('task').length){const t=[...$('oti').querySelectorAll('[aria-pressed=true]')].map(b=>b.dataset.ot),x=$('ot').value.trim();if(x&&!t.some(y=>y.toLowerCase()===x.toLowerCase()))t.push(x);t.forEach(addTask)}
+  put('perfil',{k:'perfil',name:$('on').value.trim(),at:Date.now()});scrollTo(0,0);
+}
+function draw(){
+  cadastro();
+  for(const v of VS){$('v-'+v).hidden=v!==view;v===view?$('n-'+v).setAttribute('aria-current','page'):$('n-'+v).removeAttribute('aria-current')}
+  if(view==='progresso')stats();
+  if(view==='calendario')cal();
+  const f=document.activeElement?.id,gs=of('goal'),g=gs.find(x=>x.id===cur)||gs[0];if(g)cur=g.id;
+  $('tabs').innerHTML=gs.length?gs.map(x=>`<button class="tab" id="g-${esc(x.id)}" data-g="${esc(x.id)}" aria-pressed="${x.id===cur}">${esc(x.name)}</button>`).join('')+'<button id="newg">+ Nova meta</button>':'';
+  $('start').hidden=!ready||!!g;$('acts').hidden=!g;let p=0;
+  if(g){
+    const s=saved(g.id),left=Math.max(0,g.target-s);p=Math.max(0,Math.min(1,s/g.target));
+    $('gname').textContent=g.name;$('sum').textContent=`${brl(s)} de ${brl(g.target)}`;
+    let t=left?`Faltam ${brl(left)}.`:'Meta batida. Parabéns!';
+    if(left&&g.date){const days=Math.round((new Date(g.date+'T12:00')-new Date(back(0)+'T12:00'))/864e5);
+      t+=days>0?(days>31?` Para chegar no prazo, guarde cerca de ${brl(Math.ceil(left/(days/30.44)))} por mês.`:` O prazo termina em ${days} ${days===1?'dia':'dias'}.`):' O prazo já chegou; edite a meta para mudar a data.'}
+    $('plan').textContent=t;$('resetg').hidden=!of('dep').some(d=>d.goal===g.id);
+    $('hist').innerHTML=of('dep').filter(d=>d.goal===g.id).reverse().map(d=>`<li><span>${new Date(d.at).toLocaleDateString('pt-BR')} · ${d.v<0?'Retirou':'Guardou'} ${esc(brl(Math.abs(d.v)))}</span><button data-rm="${esc(d.id)}">Apagar</button></li>`).join('')||'<li>Nenhum valor registrado ainda.</li>';
+  }else{$('gname').textContent='Qual é a sua meta?';$('pct').textContent='';$('sum').textContent=ready?'Crie a primeira e acompanhe o caminho até ela.':note||'Carregando seus dados…'}
+  if(view==='metas')climb(p,g?.id||'');
+  const ts=of('task'),td=back(0),n=ts.filter(t=>t.done[td]).length;
+  $('prog').textContent=ts.length?(n===ts.length?'Tudo feito hoje':`${n} de ${ts.length} feitas`):'';
+  $('list').innerHTML=ts.map(t=>{let s=0,i=t.done[td]?0:1;while(t.done[back(i)]){s++;i++}
+    return `<li><button class="ck" id="c-${esc(t.id)}" data-c="${esc(t.id)}" role="checkbox" aria-checked="${!!t.done[td]}" aria-label="${esc(t.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M4 13l5 5L20 6"/></svg></button><div><div class="nm">${esc(t.name)}</div><div class="st">${s?`${s} ${s===1?'dia seguido':'dias seguidos'}`:'Comece a sequência hoje'}</div><div class="wk" role="img" aria-label="Últimos 7 dias: ${[6,5,4,3,2,1,0].filter(x=>t.done[back(x)]).length} feitos">${[6,5,4,3,2,1,0].map(x=>`<i class="${t.done[back(x)]?'on':''}"></i>`).join('')}</div></div><button id="e-${esc(t.id)}" data-e="${esc(t.id)}" aria-label="Editar ${esc(t.name)}">Editar</button></li>`}).join('');
+  const ti=TI.filter(x=>!ts.some(t=>t.name.toLowerCase()===x.toLowerCase()));$('ti').innerHTML=ti.map(x=>`<button data-t="${x}">+ ${x}</button>`).join('');$('sug').hidden=!ready||!ti.length;$('addt').querySelector('button').disabled=!ready;
+  if(f&&document.activeElement?.id!==f)$(f)?.focus({preventScroll:true});
+}
+function open(d,id){edit=id||null;const e=$(d);e.querySelector('.err').textContent='';
+  if(d==='dg'){const g=docs[id];$('dgt').textContent=g?'Editar meta':'Nova meta';$('gn').value=g?.name||'';$('gv').value=g?g.target.toLocaleString('pt-BR'):'';$('gd').value=g?.date||'';$('delg').hidden=!g;$('ideas').hidden=!!g}
+  if(d==='dn')$('nn').value=docs.perfil?.name||'';
+  if(d==='dr')$('drt').textContent=`"${docs[id].name}" volta para 0% e o histórico de valores dela é apagado (${brl(saved(id))} guardados). O nome, o valor e o prazo da meta continuam, e as tarefas não mudam.`;
+  if(d==='dv')$('vv').value='';if(d==='dt')$('tn').value=docs[id].name;e.showModal()}
+const bad=(d,m)=>$(d).querySelector('.err').textContent=m;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+  if(s.v){view=s.v;try{localStorage.setItem('aba',view)}catch{}draw();scrollTo(0,0);return}
+  if(!ready)return;
+  if(b.id==='newg'||b.id==='new0')open('dg');
+  else if(s.n){$('gn').value=s.n;$('gv').focus()}
+  else if(b.id==='editg')open('dg',cur);
+  else if(b.id==='resetg')open('dr',cur);
+  else if(b.id==='other')open('dv');
+  else if(s.g){if(s.g!==cur)hush();pick(s.g);draw()}
+  else if(s.og){$('og').value=s.og;$('ogi').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('ov').focus()}
+  else if(s.ot)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+  else if(s.o==='pula'){$('og').value=$('ov').value='';$('ogi').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',false));next()}
+  else if(s.o==='volta')step(os-1);
+  else if(b.id==='oi')open('dn');
+  else if(s.mes){mb=Math.max(0,mb+ +s.mes);const n=new Date();cd=mb?key(new Date(n.getFullYear(),n.getMonth()-mb,1)):null;draw()}
+  else if(s.dia){cd=s.dia;draw()}
+  else if(s.add)deposit(+s.add);
+  else if(s.rm){const d=docs[s.rm];put(s.rm,null);toast('Registro apagado',()=>put(s.rm,d))}
+  else if(s.t)addTask(s.t);
+  else if(s.e)open('dt',s.e);
+  else if(s.c){const t=docs[s.c],k=back(0),done={...t.done};if(done[k])delete done[k];else done[k]=1;const lim=back(800);for(const x in done)if(x<lim)delete done[x];put(s.c,{...t,done})}
+  else if('x' in s)b.closest('dialog').close();
+  else if(b.id==='undo'){$('toast').hidden=true;undoFn?.()}
+  else if(b.id==='take')value(-1);
+  else if(b.id==='delt'){const i=edit,d=docs[i];$('dt').close();put(i,null);toast('Tarefa excluída',()=>put(i,d))}
+  else if(b.id==='delg'){const all=Object.entries(docs).filter(([i,d])=>i===edit||d.goal===edit);$('dg').close();hush();all.forEach(([i])=>put(i,null));toast('Meta excluída',()=>all.forEach(([i,d])=>put(i,d)))}
+});
+function value(sign){const v=num($('vv').value);if(!(v>0))return bad('dv','Digite um valor maior que zero.');if(sign<0&&v>saved(cur))return bad('dv','Você ainda não guardou esse valor.');$('dv').close();deposit(sign*v)}
+$('dv').firstChild.onsubmit=e=>{e.preventDefault();value(1)};
+$('dg').firstChild.onsubmit=e=>{e.preventDefault();const n=$('gn').value.trim(),v=num($('gv').value),d=$('gd').value;if(!n)return bad('dg','Dê um nome à meta.');if(!(v>0))return bad('dg','Digite um valor maior que zero.');const i=edit;$('dg').close();i?put(i,{...docs[i],name:n,target:v,date:d}):addGoal(n,v,d)};
+$('dn').firstChild.onsubmit=e=>{e.preventDefault();const n=$('nn').value.trim();if(!n)return bad('dn','Digite seu nome.');$('dn').close();put('perfil',{...docs.perfil,name:n})};
+$('o1').onsubmit=e=>{e.preventDefault();if(!$('on').value.trim())return bad('o1','Digite seu nome para continuar.');next()};
+$('o2').onsubmit=e=>{e.preventDefault();if(!$('og').value.trim())return bad('o2','Escolha ou escreva uma meta.');if(!(num($('ov').value)>0))return bad('o2','Digite um valor maior que zero.');next()};
+$('o3').onsubmit=e=>{e.preventDefault();next()};
+$('ob').addEventListener('input',e=>{const x=e.target.closest('form').querySelector('.err');if(x.textContent)x.textContent=''});
+$('og').oninput=()=>$('ogi').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.og===$('og').value.trim()));
+$('dr').firstChild.onsubmit=e=>{e.preventDefault();const all=Object.entries(docs).filter(([,d])=>d.k==='dep'&&d.goal===edit);$('dr').close();hush();all.forEach(([i])=>put(i,null));toast('Meta reiniciada',()=>all.forEach(([i,d])=>put(i,d)))};
+$('dt').firstChild.onsubmit=e=>{e.preventDefault();const n=$('tn').value.trim();if(!n)return bad('dt','Dê um nome à tarefa.');const i=edit;$('dt').close();put(i,{...docs[i],name:n})};
+$('addt').onsubmit=e=>{e.preventDefault();const n=$('tnew').value.trim();if(!n||!ready)return;addTask(n);$('tnew').value=''};
+function live(){ready=true;draw()}
+draw();
+let day=back(0);const tick=()=>{if(day!==back(0)){day=back(0);draw()}};setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
+window.obsesq={
+  entrar(d,caminho,nome){
+    db=d;base=caminho;if(nome&&!$('on').value)$('on').value=nome;logado=true;draw();
+    const slow=setTimeout(()=>{note='Está demorando para carregar. Confira sua conexão.';if(!ready)draw()},10000);
+    return db.collection(base).onSnapshot(s=>{
+      docs=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));
+      if(!ready&&(!s.metadata.fromCache||docs.perfil)){clearTimeout(slow);live()}else draw();
+    },()=>{clearTimeout(slow);note='Não consegui carregar seus dados. Feche e abra o app de novo.';ready=false;draw()});
+  },
+  aviso:toast
+};
+}
+</script>
+<script type="module" src="conta.js"></script>
+</body></html>
