@@ -20,7 +20,7 @@ const ERROS = {
   'auth/unauthorized-domain': 'Este endereço ainda não foi liberado no Firebase.',
   'auth/operation-not-allowed': 'Esse tipo de login ainda não foi ativado no Firebase.'
 };
-const texto = e => ERROS[e?.code] ?? 'Algo deu errado. Tente de novo.';
+const texto = e => ERROS[e?.code] ?? `Algo deu errado. Tente de novo. (${String(e?.code || e?.name || 'erro').slice(0, 60)})`;
 const erro = t => { $('lr').textContent = t; };
 let modo = 'entrar', ocupado = false;
 
